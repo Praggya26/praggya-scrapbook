@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scrapbook Journal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+
+body{
+font-family:'Playfair Display', serif;
+background:url("image/background 1.jpg") center/cover no-repeat fixed;
+}
+
+/* BACKGROUND */
+.hero-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:url("background 1.jpg") center/cover no-repeat;
+filter:blur(2px) brightness(1.05);
+z-index:-2;
+}
+
+.hero-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:rgba(255,255,255,0.65);
+z-index:-1;
+}
+
+/* SECTION */
+.hero{
+position:relative;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:80px 0 120px;
+
+opacity:0;
+transform:translateY(80px);
+transition:all 1s ease;
+}
+
+.hero.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* CARD */
+.card{
+position:relative;
+width:92%;
+max-width:1400px;
+
+background:#fdfcf9;
+padding:60px;
+border-radius:24px;
+
+box-shadow:
+0 40px 100px rgba(0,0,0,0.2),
+0 20px 50px rgba(0,0,0,0.1);
+
+display:grid;
+grid-template-columns:45% 55%;
+gap:60px;
+
+align-items:center;
+}
+
+/* PAPER LAYERS */
+.card::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:#f7f2ea;
+border-radius:24px;
+top:15px;
+left:-15px;
+z-index:-1;
+transform:rotate(-1deg);
+}
+
+.card::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:#efe9e2;
+border-radius:24px;
+top:30px;
+left:-30px;
+z-index:-2;
+transform:rotate(1.5deg);
+}
+
+/* PHOTO */
+.photo img{
+width:100%;
+max-width:420px;
+transform:rotate(-5deg) translateY(20px);
+border-radius:18px;
+box-shadow:0 30px 60px rgba(0,0,0,.3);
+animation:photoFloat 6s ease-in-out infinite;
+}
+
+/* TEXT */
+.text h1{
+font-family:'Great Vibes', cursive;
+font-size:60px;
+margin-bottom:20px;
+}
+
+.text p{
+font-size:16px;
+line-height:1.8;
+color:#444;
+margin-bottom:10px;
+}
+
+/* POLAROIDS */
+.polaroids{
+width:90%;
+max-width:1200px;
+margin-top:60px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.polaroid{
+width:180px;
+background:#fff;
+padding:10px 10px 40px;
+box-shadow:0 20px 40px rgba(0,0,0,.3);
+margin-left:-40px;
+transition:0.3s;
+}
+
+.polaroid:first-child{
+margin-left:0;
+}
+
+.polaroid img{
+width:100%;
+height:120px;
+object-fit:cover;
+}
+
+.polaroid:hover{
+transform:scale(1.05) rotate(0deg) translateY(-10px);
+z-index:10;
+}
+
+.polaroid:nth-child(1){ transform:rotate(-10deg); }
+.polaroid:nth-child(2){ transform:rotate(6deg); }
+.polaroid:nth-child(3){ transform:rotate(-5deg); }
+.polaroid:nth-child(4){ transform:rotate(8deg); }
+.polaroid:nth-child(5){ transform:rotate(-7deg); }
+
+@keyframes photoFloat{
+0%{ transform:rotate(-5deg) translateY(20px); }
+50%{ transform:rotate(-5deg) translateY(10px); }
+100%{ transform:rotate(-5deg) translateY(20px); }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="hero-bg"></div>
+<div class="hero-overlay"></div>
+
+<!-- WEEK 1 -->
+<section class="hero">
+<div class="card">
+
+<div class="photo">
+<img src="image/week1.jpg">
+</div>
+
+<div class="text">
+
+<h1>Week One</h1>
+
+<p><strong>Little Escapes & Quiet Adventures</strong></p>
+
+<p>
+Some weeks don’t begin with big plans, yet they somehow turn into small adventures on their own. This week felt a little like that.
+</p>
+
+<p>
+One evening, instead of following the same routine, I stepped out for a walk just to clear my mind. The sky was slowly changing colors, and the air felt calm after a long day. I didn’t really have a destination in mind — I just kept walking and noticing the little details around me.
+</p>
+
+<p>
+The streets were full of life in their own way. Small shops glowing with warm lights, people chatting near food stalls, the distant sound of traffic blending with laughter somewhere nearby. It felt nice to pause for a moment and simply observe everything happening around me.
+</p>
+
+<p>
+Later that night I met up with a few friends and we spent time talking about random things. Conversations jumped from funny memories to future plans and everything in between. Somehow those unplanned talks always end up being the most memorable.
+</p>
+
+<p>
+By the end of the week I realized that adventures don’t always have to be huge or exciting. Sometimes they are just small moments — a walk in the evening, discovering a new corner of a street, or laughing over conversations that last longer than expected.
+</p>
+
+<p>
+And maybe those small moments are what make an ordinary week feel special.
+</p>
+
+</div>
+</div>
+
+<div class="polaroids">
+<div class="polaroid"><img src="image/ama.jpeg"></div>
+<div class="polaroid"><img src="image/food.jpeg"></div>
+<div class="polaroid"><img src="image/poppi puppu.jpeg"></div>
+<div class="polaroid"><img src="image/coffee.jpeg"></div>
+<div class="polaroid"><img src="image/ckk.jpeg"></div>
+</div>
+</section>
+
+<!-- WEEK 2 -->
+<section class="hero">
+<div class="card">
+
+<div class="photo">
+<img src="image/week2.jpg">
+</div>
+
+<div class="text">
+
+<h1>Week Two</h1>
+
+<p><strong>Finding Calm in Creativity</strong></p>
+
+<p><em>Quiet mind, open thoughts.</em></p>
+
+<p>
+This week felt slower and calmer than usual. Instead of rushing through the days, I tried to notice the quieter moments in between. Sometimes the mind needs a little pause from everything happening around.
+</p>
+
+<p><em>Small pauses matter.</em></p>
+
+<p>
+One evening I sat near the window with soft music playing in the background. The sky outside was slowly turning darker, and the calm atmosphere made everything feel peaceful. There was something comforting about just sitting quietly and letting the mind relax for a while.
+</p>
+
+<p><em>Music, silence, balance.</em></p>
+
+<p>
+During that time, I started looking through different creative works and visuals. The design world feels endless—different colors, styles, and ideas all coming together in unique ways. Some designs felt simple and calm, while others were bold and full of energy.
+</p>
+
+<p><em>Ideas everywhere.</em></p>
+
+<p>
+What I realized this week is that creativity doesn’t always come from pressure or busy work. Sometimes it appears when the mind is relaxed and free to explore.
+</p>
+
+<p><em>Peace fuels creativity.</em></p>
+
+<p>
+By the end of the week, it felt like a reminder that slowing down can actually help the mind feel clearer. In a quiet moment, inspiration often appears in the most unexpected ways.
+</p>
+
+<p><em>Calm mind, creative thoughts.</em></p>
+
+</div>
+</div>
+
+<div class="polaroids">
+<div class="polaroid"><img src="image/flowers.jpeg"></div>
+<div class="polaroid"><img src="image/dikshu.jpeg"></div>
+<div class="polaroid"><img src="image/ckpkmk.jpeg"></div>
+<div class="polaroid"><img src="image/himprava.jpeg"></div>
+<div class="polaroid"><img src="image/WhatsApp Image 2026-03-11 at 9.04.52 AM.jpeg"></div>
+</div>
+</section>
+
+<!-- WEEK 3 -->
+<section class="hero">
+<div class="card">
+
+<div class="photo">
+<img src="image/week3.jpg">
+</div>
+
+<div class="text">
+
+<h1>Week Three</h1>
+
+<p>Soft Roads & Quiet Thoughts</p>
+
+<p><em>“Not all those who wander are lost.”</em></p>
+
+<p>
+This week felt like a small pause from the usual routine. A short trip brought a refreshing change — new roads, changing views outside the window, and a calm feeling that comes with traveling.
+</p>
+
+<p>
+Watching the scenery pass by felt strangely peaceful. Sometimes the best thing you can do is simply sit back and observe the world moving around you.
+</p>
+
+<p><em>Roads have a way of clearing the mind.</em></p>
+
+<p>
+Later in the week, everything slowly returned to normal routines. Evenings often meant relaxing with my phone, scrolling through Instagram or Pinterest. Travel photos, aesthetic corners, soft color palettes — endless visuals that somehow spark little ideas.
+</p>
+
+<p><em>Aesthetic inspiration in tiny screens.</em></p>
+
+<p>
+This week felt like a quiet mix of movement and reflection — a little travel, a little self-awareness, and inspiration hidden in everyday moments.
+</p>
+
+<p><em>Sometimes inspiration arrives when you’re not even looking for it.</em></p>
+
+</div>
+</div>
+
+<div class="polaroids">
+<div class="polaroid"><img src="image/mountains.jpeg"></div>
+<div class="polaroid"><img src="image/my flowers.jpeg"></div>
+<div class="polaroid"><img src="image/badraj.jpeg"></div>
+<div class="polaroid"><img src="image/landour.jpeg"></div>
+<div class="polaroid"><img src="image/19th century.jpeg"></div>
+</div>
+</section>
+
+<!-- WEEK 4 -->
+<section class="hero">
+<div class="card">
+
+<div class="photo">
+<img src="image/week 4.jpg">
+</div>
+
+<div class="text">
+
+<h1>Week Four</h1>
+
+<p><strong>Ideas, Aesthetics & Random Inspiration</strong></p>
+
+<p><em>“Creativity begins with noticing.”</em></p>
+
+<p>
+This week felt full of small sparks of inspiration. Nothing big or dramatic happened, but somehow ideas kept appearing in the most random moments.
+</p>
+
+<p>
+Sometimes it started with something as simple as scrolling through Pinterest or Instagram. One post would lead to another — color palettes, typography ideas, aesthetic layouts, and creative posters. Before realizing it, I was saving dozens of references.
+</p>
+
+<p><em>Just one more pin…</em></p>
+
+<p>
+It’s interesting how the design world works. Inspiration can appear anywhere — a minimal poster, a unique font, or even the way colors are combined in a picture.
+</p>
+
+<p>
+There were also moments when I tried imagining how ordinary things around me could look if they were redesigned or styled differently.
+</p>
+
+<p><em>Design is everywhere if you start noticing.</em></p>
+
+<p>
+This week felt like collecting little pieces of inspiration from everyday life — random ideas, visuals, and aesthetics slowly building up in my mind.
+</p>
+
+<p><em>Little ideas today, bigger creations tomorrow.</em></p>
+
+</div>
+</div>
+
+<div class="polaroids">
+<div class="polaroid"><img src="image/ck pk mk.jpeg"></div>
+<div class="polaroid"><img src="image/buddha temple.jpeg"></div>
+<div class="polaroid"><img src="image/ck kalsang.jpeg"></div>
+<div class="polaroid"><img src="image/tea shop.jpg"></div>
+<div class="polaroid"><img src="image/Evening street with warm lights.jpg"></div>
+</div>
+</section>
+
+</body>
+<script>
+const sections = document.querySelectorAll(".hero");
+
+window.addEventListener("scroll", () => {
+sections.forEach(section => {
+const top = section.getBoundingClientRect().top;
+const trigger = window.innerHeight - 100;
+
+if(top < trigger){
+section.classList.add("show");
+}
+});
+});
+</script>
+</html>

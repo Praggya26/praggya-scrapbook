@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Praggya Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Permanent+Marker&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins', sans-serif;
+}
+
+/* ---------------- */
+/* BADGE SECTION */
+/* ---------------- */
+
+.section1{
+height:100vh;
+background:#7d1421;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+position:relative;
+overflow:hidden;
+padding-top:20px;
+margin-bottom:60px;
+}
+
+.section1::after{
+content:"";
+position:absolute;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+width:400px;
+height:40px;
+background:radial-gradient(rgba(0,0,0,0.35), transparent);
+filter:blur(10px);
+}
+
+.swing{
+transform-origin:top center;
+transform:scale(0.6);
+animation:swingBadge 4s ease-in-out infinite;
+}
+
+@keyframes swingBadge{
+
+0%{ transform:scale(0.6) rotate(5deg); }
+25%{ transform:scale(0.6) rotate(-4deg); }
+50%{ transform:scale(0.6) rotate(3deg); }
+75%{ transform:scale(0.6) rotate(-2deg); }
+100%{ transform:scale(0.6) rotate(5deg); }
+}
+
+.badge-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.lanyard{
+width:10px;
+height:160px;
+background:linear-gradient(#111,#333);
+border-radius:10px;
+}
+
+.ring{
+width:36px;
+height:36px;
+border:5px solid #666;
+border-radius:50%;
+margin-top:-6px;
+background:linear-gradient(#eee,#bbb);
+}
+
+.clip{
+width:20px;
+height:28px;
+background:silver;
+border-radius:4px;
+margin-top:-5px;
+}
+
+.holder{
+width:360px;
+height:520px;
+background:linear-gradient(#eef3f7,#dfe5ea);
+border-radius:18px;
+padding:18px;
+margin-top:-4px;
+position:relative;
+box-shadow:
+0 12px 25px rgba(0,0,0,0.35),
+inset 0 3px 6px rgba(255,255,255,0.7);
+}
+
+.slot{
+position:absolute;
+top:10px;
+left:50%;
+transform:translateX(-50%);
+width:140px;
+height:20px;
+background:#cfd6db;
+border-radius:12px;
+}
+
+.card{
+width:100%;
+height:100%;
+background:white;
+border-radius:12px;
+padding:20px;
+position:relative;
+}
+
+.photo-frame{
+width:100%;
+height:200px;
+background:#f5b4c0;
+border-radius:6px;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:flex-end;
+}
+
+.photo-frame::before{
+content:"";
+position:absolute;
+width:200px;
+height:140px;
+background:#ef9fb1;
+top:30px;
+left:80px;
+border-radius:4px;
+}
+
+.star{
+position:absolute;
+left:20px;
+top:50px;
+width:90px;
+height:90px;
+background:#9b1d2c;
+clip-path:polygon(
+50% 0%,60% 30%,100% 35%,
+65% 55%,80% 100%,
+50% 70%,20% 100%,
+35% 55%,0 35%,40% 30%
+);
+}
+
+.photo{
+height:255px;
+position:absolute;
+bottom:0;
+z-index:5;
+}
+
+.row{
+margin-top:16px;
+}
+
+.label{
+font-size:11px;
+color:#777;
+letter-spacing:1px;
+}
+
+.line{
+height:1px;
+background:#bbb;
+margin-top:4px;
+}
+
+.name{
+position:absolute;
+top:225px;
+left:130px;
+font-family:'Permanent Marker';
+font-size:18px;
+color:#9b1d2c;
+transform:rotate(-3deg);
+}
+
+.profession{
+position:absolute;
+top:265px;
+left:190px;
+font-family:'Permanent Marker';
+font-size:18px;
+color:#9b1d2c;
+transform:rotate(-2deg);
+}
+
+.desc{
+margin-top:35px;
+background:#f4b6c4;
+padding:12px;
+border-radius:6px;
+font-size:13px;
+}
+
+.footer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:6px;
+position:absolute;
+bottom:20px;
+left:20px;
+right:20px;
+}
+
+.barcode{
+width:170px;
+height:55px;
+background:repeating-linear-gradient(
+90deg,
+#000 0px,
+#000 3px,
+#fff 3px,
+#fff 6px,
+#000 6px,
+#000 7px,
+#fff 7px,
+#fff 10px
+);
+}
+
+.qr{
+width:70px;
+height:70px;
+object-fit:cover;
+}
+
+/* ---------------- */
+/* MEET PRAGGYA */
+/* ---------------- */
+
+.section2{
+background:#efe9e2;
+}
+
+.top-wave{
+width:100%;
+height:250px; /* earlier 350/420 → now reduced */
+overflow:hidden;
+position:relative;
+margin-top:-60px; /* less pull */
+}
+
+.top-wave svg{
+width:100%;
+height:100%;
+display:block;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:40px 60px 120px; /* TOP reduced from 80/120 */
+}
+
+.container.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{
+font-family:'Playfair Display', serif;
+font-size:60px;
+text-align:center;
+letter-spacing:4px;
+margin-bottom:40px;
+}
+
+.subtitle{
+text-align:center;
+font-size:18px;
+letter-spacing:3px;
+margin-bottom:60px;
+}
+
+.content{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:120px;
+}
+
+.frame img{
+width:280px;
+border-radius:30px;
+transform:rotate(-4deg);
+box-shadow:0 40px 90px rgba(0,0,0,0.25);
+}
+
+.text-area{
+max-width:900px;
+}
+
+.text-area h2{
+font-family:'Playfair Display', serif;
+font-size:32px;
+margin-bottom:45px;
+}
+
+.text-area p{
+font-size:16px;
+line-height:1.8;
+margin-bottom:40px;
+color:#444;
+}
+
+.bold-line{
+font-size:28px;
+font-weight:600;
+margin-top:40px;
+}
+
+/* BUTTON */
+
+.explore-btn{
+display:inline-block;
+margin-top:10px;
+padding:16px 36px;
+font-size:20px;
+background:#7d1421;
+color:white;
+text-decoration:none;
+border-radius:40px;
+transition:all 0.35s ease;
+font-weight:600;
+}
+
+.explore-btn:hover{
+background:#9b1d2c;
+transform:translateY(-4px);
+box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="section1">
+<div class="swing">
+<div class="badge-container">
+
+<div class="lanyard"></div>
+<div class="ring"></div>
+<div class="clip"></div>
+
+<div class="holder">
+<div class="slot"></div>
+
+<div class="card">
+
+<div class="photo-frame">
+<div class="star"></div>
+<img src="image/photo_no_bg.png" class="photo">
+</div>
+
+<div class="row">
+<div class="label">NAME</div>
+<div class="line"></div>
+</div>
+
+<div class="row">
+<div class="label">PROFESSION</div>
+<div class="line"></div>
+</div>
+
+<div class="name">PRAGGYA KAMBOJ</div>
+<div class="profession">STUDENT</div>
+
+<div class="desc">
+Let me introduce myself and share how I can be helpful to you.
+</div>
+
+<div class="footer">
+<div class="barcode"></div>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=portfolio" class="qr">
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section2">
+
+<div class="top-wave">
+<svg viewBox="0 0 1440 500" preserveAspectRatio="none">
+<path d="
+M0,220
+C150,350 300,100 450,220
+C600,350 750,100 900,220
+C1050,350 1200,100 1350,220
+C1420,280 1440,250 1440,220
+L1440,0
+L0,0
+Z
+" fill="#7d1421"></path>
+</svg>
+</div>
+
+<div class="container">
+
+<h1>MEET PRAGGYA</h1>
+
+<div class="subtitle">
+DESIGN THINKER, DETAIL CATCHER, AND BUILDER OF BETTER EXPERIENCES.
+</div>
+
+<div class="content">
+
+<div class="frame">
+<img src="image/WhatsApp Image 2026-02-17 at 10.02.59 PM.jpeg ">
+</div>
+
+<div class="text-area">
+
+<h2>Writing my becoming, one day at a time.</h2> 
+<p> I’m Praggya — not loud, not quiet, just learning to be intentionally present. I’m figuring out how to build a life that feels as good on the inside as it looks on the outside. I’m learning to move with more clarity, to think a little deeper, and to speak when it truly matters. </p> 
+<p> There’s a calm rhythm I’m growing into — steady goals, strong values, soft laughter. I’m becoming someone who takes growth seriously, but doesn’t let it take away her lightness. </p> 
+<p 
+class="bold-line"> 
+    THAT’S WHEN I REALIZED THIS WAS MORE THAN JUST INTEREST. 
+</p>
+
+<a href="my journal.html" class="explore-btn">
+Click Here
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+window.addEventListener("scroll", function(){
+let container=document.querySelector(".container");
+if(window.scrollY>200){
+container.classList.add("show");
+}
+});
+</script>
+
+</body>
+</html>
